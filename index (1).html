@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pengingat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 2em;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 1em;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5em;
+            color: #555;
+        }
+        input[type="text"], input[type="datetime-local"] {
+            width: 100%;
+            padding: 0.8em;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 0.8em;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #pengingat-list {
+            margin-top: 2em;
+        }
+        .pengingat-item {
+            background-color: #e9ecef;
+            padding: 1em;
+            border-radius: 4px;
+            margin-bottom: 0.5em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Aplikasi Pengingat</h1>
+    <div class="form-group">
+        <label for="judul">Judul Pengingat:</label>
+        <input type="text" id="judul" placeholder="Masukkan judul pengingat">
+    </div>
+    <div class="form-group">
+        <label for="tanggalWaktu">Tanggal dan Waktu:</label>
+        <input type="datetime-local" id="tanggalWaktu">
+    </div>
+    <button onclick="tambahPengingat()">Tambah</button>
+
+    <div id="pengingat-list">
+        <h3>Daftar Pengingat:</h3>
+    </div>
+</div>
+
+<script>
+    function tambahPengingat() {
+        const judul = document.getElementById('judul').value;
+        const tanggalWaktu = document.getElementById('tanggalWaktu').value;
+
+        if (judul === "" || tanggalWaktu === "") {
+            alert("Harap isi semua kolom!");
+            return;
+        }
+
+        const pengingatList = document.getElementById('pengingat-list');
+        const newItem = document.createElement('div');
+        newItem.classList.add('pengingat-item');
+        
+        const tanggalObj = new Date(tanggalWaktu);
+        const opsi = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+        const waktuTerformat = tanggalObj.toLocaleDateString('id-ID', opsi);
+
+        newItem.innerHTML = `
+            <strong>Judul:</strong> ${judul}<br>
+            <strong>Waktu:</strong> ${waktuTerformat}
+        `;
+
+        pengingatList.appendChild(newItem);
+
+        // Bersihkan input
+        document.getElementById('judul').value = '';
+        document.getElementById('tanggalWaktu').value = '';
+    }
+</script>
+
+</body>
+</html>
+
